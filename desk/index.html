@@ -1,0 +1,2166 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>我的个人工作台 · Vantage 万极</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #f7f6ef;
+  color: #143832;
+  font:
+    15px/1.62 'Inter',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  --shade: #faf6e9;
+  --gold: #ffb245;
+  --m: #526b65;
+  --line: #dce3d9;
+  --dark: #0e2925;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #f6f8f3;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-weight: 580;
+  padding: 9px 16px;
+  line-height: 1.35;
+  transition: background 0.15s ease;
+}
+button:hover {
+  background: #e5ede2;
+  border-color: #8ba79c;
+}
+.primary {
+  background: #144c42;
+  color: white;
+  border-color: #144c42;
+}
+.primary:hover {
+  background: #1e6354;
+  color: white;
+}
+.ghost {
+  background: transparent;
+  border-color: transparent;
+  padding: 6px 8px;
+}
+.gold {
+  background: var(--gold);
+  color: var(--dark);
+  border-color: var(--gold);
+}
+.gold:hover {
+  background: #ffc36c;
+  border-color: #ffc36c;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e59522;
+  outline-offset: 2px;
+}
+svg {
+  height: 19px;
+  width: 19px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid #cbd7cf;
+  background: white;
+  border-radius: 9px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  min-height: 43px;
+}
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+input[type='checkbox'] {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: #19584a;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  font-weight: 620;
+}
+label.flat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+::placeholder {
+  color: #81928c;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+h1 {
+  font:
+    750 clamp(28px, 3vw, 42px) / 1.25 'Songti SC',
+    'STSong',
+    serif;
+  letter-spacing: 0.3px;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+h1,
+h2,
+h3,
+b,
+span,
+div {
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+}
+.muted,
+.hint,
+small {
+  color: var(--m);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.hint {
+  margin: 7px 0 0;
+}
+b {
+  font-weight: 670;
+}
+.pill {
+  color: #295e52;
+  background: #e4f0e9;
+  display: inline-block;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.amber {
+  color: #8e5204;
+  background: #fff0cf;
+}
+.flex,
+.line,
+.split {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.split {
+  justify-content: space-between;
+}
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+.space {
+  margin-top: 18px;
+}
+header {
+  background: #0e2421;
+  color: #fdf7e9;
+}
+header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 74px;
+}
+.logo {
+  width: 136px;
+  display: block;
+}
+nav {
+  display: flex;
+  align-self: stretch;
+  gap: 10px;
+}
+nav button,
+header button {
+  color: #f5f3e7ab;
+  line-height: 1;
+  white-space: nowrap;
+  border: none;
+  background: none;
+  padding: 0 14px;
+  border-radius: 0;
+  position: relative;
+}
+nav button[aria-current='page'] {
+  color: #ffbb5d;
+}
+nav button[aria-current='page']::after {
+  content: '';
+  height: 3px;
+  width: 70%;
+  position: absolute;
+  bottom: 0;
+  background: #ffb245;
+  border-radius: 2px;
+}
+header button:hover {
+  color: white;
+  background: #23443c;
+}
+header .account {
+  margin-left: auto;
+}
+header .account button {
+  background: #213f39;
+  border: 1px solid #486157;
+  border-radius: 9px;
+  padding: 11px;
+  color: #f4ebda;
+  font-size: 14px;
+}
+main {
+  padding-top: 26px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #112d29;
+  border-radius: 19px;
+  padding: 26px 34px;
+  color: #fff1d9;
+  min-height: 166px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0e2925 0%, #0e2925f5 34%, #0e2925a1 60%, #0e292514 94%),
+    linear-gradient(
+      128deg,
+      #0b2823 15%,
+      #144f42 51%,
+      #6f965f 51%,
+      #164638 71%,
+      #d69a48 71%,
+      #405c3b 89%
+    );
+}
+.hero h1 {
+  margin: 10px 0 6px;
+  max-width: 80%;
+}
+.hero p {
+  color: #e2ebe0;
+  font-size: 15px;
+  max-width: 68%;
+}
+.hero .date {
+  color: #ffbc5a;
+  font-size: 13px;
+  letter-spacing: 1.3px;
+  font-weight: 620;
+}
+.hero .tag {
+  border-radius: 30px;
+  background: #153a33bf;
+  border: 1px solid #f7ddb785;
+  color: #fff1d9;
+  padding: 5px 12px;
+  font-size: 12px;
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.card {
+  background: #fffefa;
+  border: 1px solid #dce2d7;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 2px 4px #22362404;
+}
+.card .subtitle {
+  color: #597069;
+  font-size: 14px;
+  margin: 5px 0 17px;
+}
+.card .count {
+  font: 600 15px/1.4 Georgia;
+  color: #8d642b;
+}
+.bar {
+  height: 5px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8eee6;
+  margin: 17px 0;
+}
+.bar div {
+  height: 100%;
+  background: #3b8872;
+  transition: width 0.25s;
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 122px auto;
+  gap: 9px;
+}
+.entry input[type='time'] {
+  padding-inline: 8px;
+}
+.entry .flat {
+  grid-column: 1/-1;
+  color: var(--m);
+  font-size: 13px;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tabs {
+  margin-top: 18px;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--m);
+  border-color: transparent;
+  border-radius: 30px;
+}
+.tabs button[aria-pressed='true'] {
+  background: #e3efe9;
+  color: #185545;
+}
+.task {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 17px 0;
+  border-top: 1px solid #e4e9df;
+}
+.task:first-child {
+  margin-top: 10px;
+}
+.task .cb {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 0;
+  border-color: #a7bab0;
+  background: #fff;
+}
+.task .cb:hover {
+  border-color: #154e42;
+  background: #edf6ef;
+}
+.task.done .cb {
+  background: #19634e;
+  color: white;
+  border-color: #19634e;
+}
+.task.done .name {
+  text-decoration: line-through;
+  color: var(--m);
+}
+.task .name {
+  font-weight: 620;
+  line-height: 1.55;
+  font-size: 16px;
+  flex: 1;
+}
+.task .muted {
+  display: block;
+  font-weight: 450;
+  font-size: 12px;
+}
+.cell {
+  display: flex;
+  gap: 3px;
+}
+.icon {
+  padding: 6px;
+  border: none;
+  background: none;
+  color: var(--m);
+  flex: none;
+}
+.icon svg {
+  width: 17px;
+  height: 17px;
+}
+.time {
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.rulebox {
+  padding: 16px 18px;
+  background: #f2f4eb;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  margin: 15px 0;
+}
+.code {
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  min-height: 130px;
+  overflow-wrap: anywhere;
+}
+.accent {
+  padding: 20px 24px;
+  background: #fbedd0;
+  border: 1px solid #efddba;
+}
+.mini {
+  font-size: 14px;
+}
+.empty {
+  padding: 27px 0 14px;
+  color: var(--m);
+  text-align: center;
+}
+.foot {
+  margin-top: 22px;
+  padding: 15px 0 26px;
+  border-top: 1px solid #d4ddd2;
+  font-size: 12px;
+  color: #60756e;
+}
+.foot button {
+  font-size: 13px;
+}
+.form {
+  display: grid;
+  gap: 15px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.field {
+  min-width: 0;
+}
+.field input,
+.field select,
+.field textarea {
+  font-size: 15px;
+  font-weight: 450;
+}
+.pre {
+  margin: 12px 0;
+  white-space: pre-wrap;
+}
+.warn {
+  background: #ffeed1;
+  color: #744210;
+}
+.score {
+  font: 600 30px/1 Georgia;
+  color: #176150;
+}
+.num {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e9eddf;
+  font: 600 15px Georgia;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 0;
+}
+#checklist label {
+  font-weight: 500;
+  padding: 8px 0;
+}
+dialog {
+  border: none;
+  border-radius: 18px;
+  background: #fffefa;
+  color: var(--dark);
+  width: min(600px, 94%);
+  max-height: 90vh;
+  padding: 26px;
+  box-shadow: 0 12px 80px #11352935;
+}
+dialog::backdrop {
+  background: #05161390;
+}
+dialog .mhead {
+  margin-bottom: 16px;
+}
+dialog .actions {
+  margin-top: 16px;
+}
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #132e28;
+  color: #fff4da;
+  width: max-content;
+  max-width: 90%;
+  z-index: 90;
+  font-size: 14px;
+  box-shadow: 0 2px 20px #18352b22;
+}
+.bad {
+  color: #8e3c17;
+}
+.ribbon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.dot {
+  background: #77ae92;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.smallbt {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+details {
+  margin-top: 15px;
+}
+video {
+  width: 100%;
+  max-height: 310px;
+  background: #102820;
+  border-radius: 10px;
+}
+input[type='range'] {
+  padding: 0;
+  min-height: 18px;
+  accent-color: #1d614f;
+  border: none;
+}
+button.active {
+  background: #e5f1e9;
+  border-color: #2e6556;
+}
+#copyarea {
+  height: 160px;
+}
+input[disabled] {
+  background: #f2f4ed;
+}
+#saveInfo {
+  font-size: 13px;
+}
+#prefs .profile-form input,
+#prefs .profile-form select {
+  margin: 4px 0 9px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1010px) {
+  header .wrap {
+    gap: 12px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .logo {
+    width: 110px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .entry {
+    grid-template-columns: minmax(100px, 1fr) 106px auto;
+  }
+  .hero:after {
+    background-size:
+      auto,
+      auto 140%;
+  }
+  .entry button {
+    padding: 9px 12px;
+  }
+  .account button svg {
+    display: none;
+  }
+}
+@media (max-width: 810px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header .wrap {
+    min-height: 62px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 6px;
+  }
+  nav {
+    width: 100%;
+    order: 5;
+    justify-content: space-between;
+    overflow: auto;
+  }
+  nav button {
+    padding: 13px 5px 16px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .hero {
+    padding: 23px 21px;
+    min-height: 145px;
+  }
+  .hero:after {
+    opacity: 0.74;
+  }
+  .hero p,
+  .hero h1 {
+    max-width: 100%;
+  }
+  .hero .tag {
+    position: static;
+    align-self: flex-start;
+    margin-top: 10px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  main {
+    padding-top: 14px;
+  }
+  .grid {
+    margin-top: 14px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .task {
+    gap: 9px;
+  }
+  .foot {
+    align-items: flex-start;
+  }
+  .logo {
+    width: 123px;
+  }
+}
+@media (max-width: 540px) {
+  header .account button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .entry {
+    grid-template-columns: 1fr 105px;
+  }
+  .entry button {
+    grid-area: 2/2;
+  }
+  .entry .flat {
+    grid-area: 2/1;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .task {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 10px;
+  }
+  .task .cb {
+    grid-row: 1/3;
+  }
+  .task .name {
+    grid-column: 2/4;
+  }
+  .task .time,
+  .task .pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .task .cell {
+    grid-column: 3;
+  }
+  .hero:after {
+    background-size:
+      auto,
+      auto 105%;
+    background-position:
+      center,
+      70% center;
+  }
+  .hero .date {
+    font-size: 12px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  nav svg {
+    display: none;
+  }
+  .flex {
+    gap: 7px;
+  }
+  .card .tabs {
+    gap: 3px;
+  }
+  .tabs button {
+    padding: 6px 9px;
+  }
+  .time {
+    font-size: 12px;
+  }
+  .actions button {
+    font-size: 14px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .form {
+    gap: 12px;
+  }
+  .hero h1 {
+    font-size: 27px;
+  }
+  .account button {
+    white-space: normal;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .split {
+    gap: 8px;
+  }
+  .ghost {
+    padding: 5px;
+  }
+}
+</style>
+</head><body>
+<header>
+<div class="wrap"><strong class="logo" lang="en" style="font:italic bold 25px Georgia,serif;color:#ffe4af">Vantage</strong>
+<nav id="nav" aria-label="工作区">
+
+</nav>
+<div class="account"><button id="prefsBtn"><i data-i="tune"></i>按我的工作定制</button></div></div>
+</header>
+
+
+<main class="wrap">
+<div class="hero"><div class="date" id="today"></div><h1 id="title"></h1><p id="focus"></p><button id="mode" class="tag">课堂示例</button></div>
+<div id="todayPage" class="grid">
+
+<section class="card">
+
+<div class="split"><h2 id="listTitle">今日交付</h2><span class="muted" id="summary" aria-live="polite"></span></div>
+<div class="bar"><div id="progress"></div></div>
+<form id="taskForm" class="entry"><input required maxlength="120" aria-label="下一件事" placeholder="写下一个可以完成的动作" id="todo" autocomplete="off"><input type="time" aria-label="约定时间" id="when"><button class="primary" type="submit"><i data-i="plus"></i> 添加</button><label class="flat"><input type="checkbox" id="pend">信息不全，等确认</label></form>
+<div class="tabs" id="filters"><button data-f="all" aria-pressed="true">全部</button><button data-f="open">要做</button><button data-f="pending">等确认</button><button data-f="done">已完成</button></div>
+<div id="list"></div><p class="muted" id="queueNote">未完成的事会保留。时间仅作日内排序，不会发送提醒。</p>
+
+</section>
+
+<div class="stack">
+<section class="card">
+
+<div class="split"><h2 id="toolTitle">工作速算</h2><button id="switchCalc" class="smallbt ghost">切换功能 <i data-i="tune"></i></button></div>
+<p class="subtitle" id="calcDesc"></p><div id="calcForm" class="cols"></div><div class="rulebox"><span id="calcValue" class="score"></span><p id="calcHint" class="hint"></p></div><button id="addResult" class="smallbt">把结果加入清单 <i data-i="arrow"></i></button>
+
+</section>
+
+<section class="card accent">
+<div class="split"><h3>下一步交给 Codex</h3><i data-i="spark"></i></div><p class="mini" style="margin:8px 0 14px" id="nextTip">把零散变更变成工作清单，或者给这个页面增加你想要的功能。</p><div class="actions"><button id="quickBrief" class="smallbt">整理消息</button><button id="quickBuild" class="primary smallbt">写改造要求 <i data-i="arrow"></i></button></div>
+</section>
+</div></div>
+<div id="studioPage" class="grid" hidden>
+
+<section class="card">
+<h2>把一件事讲给别人听</h2><p class="subtitle">先说你做过什么。复制要求给可用的 Agent，再把你读过的版本带回来。</p>
+<div class="form"><div class="field"><label for="identity">一句话介绍自己</label><input id="identity" data-link="identity" maxlength="120"></div><div class="field"><label for="scene">听众最常问的问题</label><input id="scene" data-link="scene" maxlength="150" placeholder="例　新手剪视频，怎么知道哪段要删？"></div>
+<div class="field"><label for="story">一个真实动作或虚构练习</label><textarea id="story" data-link="story" maxlength="1200" placeholder="写出你的做法和如何检查，别带客户资料。"></textarea></div></div>
+<div class="actions space"><button id="scriptPrompt" class="primary">看口播要求 <i data-i="arrow"></i></button><span class="muted">页面本身不调用模型</span></div>
+<div class="field space"><label for="scriptDraft">我的口播稿</label><textarea rows="5" maxlength="3500" id="scriptDraft" data-link="scriptDraft" placeholder="粘贴后再按自己的语气改写。"></textarea></div><div class="split"><small id="scriptCount"></small><button class="smallbt" id="readStart">开始试读</button></div>
+
+</section>
+
+<div class="stack">
+<section class="card">
+<h2>粗剪预演</h2><p class="subtitle">选择自己的练习片，在本机找首尾。这里只预览选段，不改写或导出视频。</p>
+<div class="actions"><button class="smallbt" id="pickClip"><i data-i="play"></i> 选本机视频</button><input type="file" accept="video/*" hidden id="clipFile"><span class="muted" id="clipNote">可直接填秒数</span></div><video id="clip" hidden controls playsinline class="space"></video>
+<div class="cols space"><div class="field"><label for="cutIn">从几秒开始</label><input type="number" step="0.1" id="cutIn" data-link="cutIn" min="0" placeholder="2"></div><div class="field"><label for="cutOut">到几秒结束</label><input type="number" step="0.1" id="cutOut" min="0" data-link="cutOut" placeholder="32"></div></div>
+<div class="rulebox"><div class="split"><b id="cutSum" aria-live="polite"></b><button id="preview" class="smallbt" disabled>播放选段</button></div><small id="cutAdvice"></small></div><div id="checklist"></div>
+<p class="hint">换到熟悉的相册或剪辑器，按这两个时间点裁剪，另存副本。先听完再决定是否发布。</p>
+</section>
+</div></div>
+<div id="rulesPage" class="grid" hidden>
+
+<section class="card">
+<div class="split"><h2>我的业务处理卡</h2><button id="cardPrompt" class="smallbt primary">看测试要求 <i data-i="arrow"></i></button></div><p class="subtitle">每次只解决一个常见问题。填写可以公开的练习材料，所有答复都先给人看。</p>
+<div id="ruleFields" class="form"></div><div class="actions space"><button id="cardCopy">复制工作卡</button><button id="cardTodo">把复核加入清单</button></div>
+</section>
+
+<div class="stack">
+<section class="card">
+<div class="split"><h2>运费判断练习</h2><span class="pill amber">课堂虚构 · R2</span></div><p class="subtitle">仅普通现货寄江浙沪，单笔满 99 元，才可起草。冲突先转人。资料不全先补问，其他转人。</p>
+<div class="form"><div class="field"><label for="region">收货地区</label><select id="region"><option value="">未提供</option><option value="in">江苏、浙江或上海</option><option value="out">其他地区</option></select></div><div class="cols"><div class="field"><label for="goods">商品</label><select id="goods"><option value="">未提供</option><option value="normal">普通现货</option><option value="special">定制等其他</option></select></div><div class="field"><label for="pay">单笔金额（元）</label><input id="pay" type="number" min="0" step=".01" placeholder="如 99"></div></div><label class="flat"><input id="conflict" type="checkbox">两份有效规则有冲突</label></div>
+<div class="rulebox" aria-live="polite"><h3 id="verdict"></h3><p id="basis" class="hint"></p></div><p class="hint">这是固定条件的本机演练。左侧业务卡独立保存，不会替换 R2 的判断条件，不接客服系统。</p>
+</section>
+
+<section class="card accent">
+<h3>从自己用，到交给同事</h3><p class="mini space">给同事一个正常案例、一个信息不全的案例。换人后能说清谁有权确认，再试错答和停用。</p>
+</section>
+</div></div>
+<div id="buildPage" class="grid" hidden>
+
+<section class="card">
+<h2>把需求交给 Codex</h2><p class="subtitle">选一次任务，只提一个变化。下面的文字可以修改。确认后复制到自己已具备使用条件的工具。</p>
+<div class="form"><div class="field"><label for="stage">我想做什么</label><select id="stage"><option value="start">01　从空文件夹生成第一版</option><option value="fix">02　让工作台关掉再开也能用</option><option value="custom">03　增加我自己的功能</option><option value="content">04　增加口播稿和剪辑检查</option><option value="policy">05　增加同事能接手的业务卡</option><option value="bug">06　有地方出错了，单独修复</option><option value="daily">07　整理消息，保留未确定项</option></select></div><div id="changeField" class="field"><label for="change" id="changeLabel">哪里要改</label><textarea id="change" maxlength="1400"></textarea></div><div class="field"><label for="output">交给 Agent 的话</label><textarea id="output" rows="9" maxlength="5500" spellcheck="false"></textarea></div></div>
+<div class="actions space"><button id="copyPrompt" class="primary"><i data-i="copy"></i> 复制要求</button><button id="regen" class="smallbt">按当前资料重写</button></div><p class="hint">只复制你审过的文字。工作台离线运行，外部 Agent 的处理与存储受其服务条款和账号设置约束。</p>
+
+</section>
+<div class="stack">
+<section class="card">
+<h2>改完怎么验收</h2><div id="verify" class="space"></div><button id="verifyCopy" class="smallbt space">复制验收条件</button>
+</section>
+
+<section class="card accent">
+<h3>保留上一次能用的版本</h3><p class="mini space">改前先保存副本。浏览器里的记录可能随路径变化而看不见。先导出数据，在新版导入一份试验，确认原任务还在。</p><button id="manageBuild" class="smallbt space">管理本机数据</button>
+</section>
+</div></div>
+<div class="split foot"><div class="ribbon"><span class="dot"></span><span id="saveInfo" aria-live="polite"></span></div><div class="actions"><button id="howBtn" class="ghost">使用说明</button><button id="storeBtn" class="ghost"><i data-i="box"></i> 数据与副本</button></div></div>
+
+</main>
+
+
+<dialog id="modal">
+<div class="split mhead"><h2 id="modalTitle"></h2><button id="closeModal" class="icon" aria-label="关闭"><i data-i="x"></i></button></div><div id="modalBody"></div>
+</dialog>
+<input hidden type="file" id="importFile" accept=".json,application/json"><div role="status" hidden id="toast"></div><script id="initial" type="application/json">null</script>
+<script>
+(() => {
+  'use strict';
+  const G = (id) => document.getElementById(id),
+    txt = (id, v) => (G(id).textContent = v),
+    click = (id, f) => (G(id).onclick = f),
+    make = (tag, t, c) => {
+      let el = document.createElement(tag);
+      if (t !== undefined) el.textContent = t;
+      if (c) el.className = c;
+      return el;
+    };
+  const cleanDoc = '<!doctype html>' + document.documentElement.outerHTML;
+  const icons = {
+    sun: 'M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+    play: 'M8 5v14l12-7z',
+    sheet: 'M5 3h10l4 4v14H5zM9 12h6M9 16h6M14 3v5h5',
+    spark: 'M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z',
+    box: 'M3 8h18v13H3zM2 3h20v5H2zM10 12h4',
+    tune: 'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4v4m10 2v4M7 16v4',
+    plus: 'M12 4v16M4 12h16',
+    copy: 'M9 9h12v12H9zM5 15H3V3h12v2',
+    pencil: 'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',
+    trash: 'M4 7h16M9 4h6M6 7l1 14h10l1-14M10 10v7m4-7v7',
+    check: 'M4 12l5 5L20 6',
+    x: 'M5 5l14 14M19 5L5 19',
+    arrow: 'M4 12h15m-6-6 6 6-6 6',
+  };
+  function ico(key) {
+    let s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
+      p = document.createElementNS(s.namespaceURI, 'path');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', icons[key]);
+    s.append(p);
+    return s;
+  }
+  document.querySelectorAll('[data-i]').forEach((v) => v.replaceWith(ico(v.dataset.i)));
+  const btn = (text, fn, cls, icon) => {
+      let b = make('button', text, cls);
+      b.type = 'button';
+      b.onclick = fn;
+      if (icon) b.prepend(ico(icon));
+      return b;
+    },
+    action = (...args) => {
+      let a = make('div', undefined, 'actions');
+      a.append(...args);
+      return a;
+    },
+    hint = (t) => make('p', t, 'hint');
+  let toastId;
+  function toast(s) {
+    clearTimeout(toastId);
+    txt('toast', s);
+    G('toast').hidden = false;
+    toastId = setTimeout(() => (G('toast').hidden = true), 3300);
+  }
+  let modal = G('modal');
+  function show(title, ...args) {
+    txt('modalTitle', title);
+    G('modalBody').replaceChildren(...args);
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+  }
+  function closeDialog() {
+    if (modal.open) modal.close();
+  }
+  click('closeModal', closeDialog);
+  async function copy(t) {
+    closeDialog();
+    try {
+      await navigator.clipboard.writeText(t);
+      toast('已复制，可粘贴到自己的对话里。');
+    } catch {
+      let a = make('textarea');
+      a.rows = 7;
+      a.value = t;
+      a.readOnly = true;
+      show('浏览器未允许复制', hint('选中文字，按 Ctrl+C 或 ⌘C。'), a);
+      a.focus();
+      a.select();
+    }
+  }
+  function reveal(title, t) {
+    let a = make('textarea');
+    a.rows = 9;
+    a.value = t;
+    a.maxLength = 6000;
+    show(
+      title,
+      a,
+      hint('检查文字和隐私，复制后再自己发送。'),
+      action(btn('复制这段话', () => copy(a.value), 'primary', 'copy')),
+    );
+  }
+  const facts = {
+    msg: '今天原定 15:00 交样片，后来改到 17:00。外出取景取消。19:00 写口播。报价前先问成片时长，回复时间还没定。',
+    start:
+      '只在当前空练习文件夹创建 工作台.html，若同名已存在先停。单文件，双击离线打开，不联网、不安装、不读其他目录。标题“我的剪辑台”。根据材料列出仍要做的事，按最新时间排序，缺信息的单列“等确认”。可新增、勾选和取消勾选，空白不能添加。做完告诉我文件名和打开方法，列出实际测过和没测的项目。',
+    safe: '只改这个练习文件夹里我指定的工作台网页。先问清文件名，不碰原片和其他文件，不联网、不安装、不外发。保留已有功能和数据，改完说明如何检查、实际测了什么、没测什么。',
+    spec: '等确认的事不能当作已完成。点一下能改回要做，输入时间后重新排序。刷新并关闭重开，状态要保留。保存失败时明确提示。',
+  };
+  const modes = [
+    [
+      '剪辑与个人 IP',
+      '我的剪辑台',
+      '先交客户样片，晚上留时间讲一个剪辑技巧。',
+      '今日交付',
+      'quote',
+      '零基础剪辑师',
+      '我帮刚学剪辑的人保住口播的第一句话。',
+      '新手怎么剪掉开头的空白？',
+      '我会先找第一个字，再往前多留一点。试听一遍，确认没有把第一个字剪掉。',
+      [
+        '客户问能否今天交片',
+        '查双方已确认的排期、素材和修改轮次',
+        '整理已知信息，缺素材先列清单',
+        '无排期或超出修改范围，交项目负责人',
+        '项目负责人确认后人工回复。出错暂停引用，改表再试。',
+      ],
+    ],
+    [
+      '门店与销售',
+      '我的门店工作台',
+      '先确认交付条件，再跟进需要回复的顾客。',
+      '订单跟进',
+      'stock',
+      '门店经营者',
+      '我分享门店接单少出错的做法。',
+      '有人问周三能不能取货，先查哪里？',
+      '我会先查已批准的排期，再复核库存。只有备货计划时不承诺。',
+      [
+        '顾客问周三能否取货',
+        '店长批准的排期与库存记录',
+        '整理缺项并起草回复',
+        '缺货、缺批准或排期冲突时交店长',
+        '店长确认，店员发送。错答后暂停使用，改排期再测。',
+      ],
+    ],
+    [
+      '日常办公',
+      '我的办公桌',
+      '把今天的会议决定变成能执行的动作。',
+      '今天要推进',
+      'time',
+      '项目助理',
+      '我教刚上班的同事把会议纪要改成行动清单。',
+      '会议里说尽快做，怎么记？',
+      '我会找负责人和日期，没定的单列出来，不猜。',
+      [
+        '收到一份会议记录',
+        '以会议主持人确认版为准',
+        '抽取动作、负责人和截止时间',
+        '时间或负责人不清楚先问主持人',
+        '主持人确认后人工发。错了撤回错误版本并重查。',
+      ],
+    ],
+    [
+      '我的其他工作',
+      '我的个人工作台',
+      '先做完今天最重要的一件事。',
+      '今日工作',
+      'goal',
+      '我服务的人',
+      '',
+      '',
+      '',
+      ['', '', '', '', ''],
+    ],
+  ];
+  const cards = [
+    '什么时候启动',
+    '查哪份有效资料',
+    'AI 只做什么',
+    '什么情况停下来，交给谁',
+    '谁确认，出错怎么改',
+  ];
+  const calcs = {
+    quote: [
+      '剪辑报价试算',
+      '成片分钟数',
+      '每分钟参考价（元）',
+      3,
+      160,
+      '独立练习数据，与左边的客户任务无关。',
+      '我想按分钟数乘每分钟单价试算金额。用 3 分钟、每分钟 160 元测试，应得 480 元。时长空白时请提示先问时长，不给报价。',
+    ],
+    stock: [
+      '门店补货测算',
+      '目标库存（件）',
+      '可用库存（件）',
+      30,
+      12,
+      '仅估算缺口，不自动采购。',
+      '增加补货缺口计算。目标库存 30 件、可用 12 件应得 18 件，库存超过目标时显示 0，空白不可当作零。',
+    ],
+    time: [
+      '每周时间试算',
+      '每次节省（分钟）',
+      '每周次数',
+      12,
+      5,
+      '按你自己填写的差额试算，不代表真实节省。',
+      '增加每周预计节省时间。每次 12 分钟，每周 5 次得到 60 分钟。没填时不出结果。',
+    ],
+    goal: [
+      '个人目标进度',
+      '目标数量',
+      '完成数量',
+      10,
+      3,
+      '只显示你填入的进度。',
+      '增加目标完成比例。目标 10，完成 3 应得 30%。目标为 0 时不要计算。',
+    ],
+  };
+  const seedTasks = [
+    [
+      ['交客户样片', '17:00', false],
+      ['写今晚的口播', '19:00', false],
+      ['报价前问清成片时长', '', true],
+    ],
+    [
+      ['复查库存', '10:00', false],
+      ['确认取货排期', '14:30', false],
+      ['等店长确认特殊订单', '', true],
+    ],
+    [
+      ['发出会议草稿', '09:00', false],
+      ['汇总项目变更', '16:00', false],
+      ['确认下次评审日期', '', true],
+    ],
+    [],
+  ];
+  function fresh(i, demo) {
+    let [role, title, focus, listTitle, calc, audience, identity, scene, story, card] = modes[i],
+      a = calcs[calc];
+    return {
+      version: 1,
+      role: i,
+      title,
+      focus,
+      listTitle,
+      calc,
+      audience,
+      identity,
+      scene,
+      story,
+      card: [...card],
+      demo,
+      tasks: demo
+        ? seedTasks[i].map(([name, when, pend]) => ({ name, when, pend, done: false }))
+        : [],
+      a: demo ? String(a[3]) : '',
+      b: demo ? String(a[4]) : '',
+      scriptDraft:
+        demo && i === 0
+          ? '剪口播，第一句总是少一个字？我会先听一遍原片，找到开口的位置。从这里往前多留一点，再剪掉开头的等待。最后闭上眼听一次，如果开头不完整，就把起点再往前挪一点。你可以拿一段自己的素材试试。'
+          : '',
+      cutIn: demo ? '2' : '',
+      cutOut: demo ? '32' : '',
+      checks: [false, false, false],
+      wish: a[6],
+      bug: '',
+      msgs: facts.msg,
+    };
+  }
+  const lens = {
+    title: 36,
+    focus: 120,
+    listTitle: 26,
+    audience: 80,
+    identity: 120,
+    scene: 150,
+    story: 1200,
+    scriptDraft: 3500,
+    a: 32,
+    b: 32,
+    cutIn: 32,
+    cutOut: 32,
+    wish: 1400,
+    bug: 1400,
+    msgs: 1400,
+  };
+  function valid(o) {
+    let need = (v) => {
+        if (!v) throw Error('内容格式不符');
+      },
+      str = (x, n) => typeof x === 'string' && x.length <= n,
+      bit = (x) => typeof x === 'boolean';
+    need(
+      o &&
+        o.version === 1 &&
+        Number.isInteger(o.role) &&
+        o.role >= 0 &&
+        o.role < 4 &&
+        Object.hasOwn(calcs, o.calc) &&
+        typeof o.calc === 'string' &&
+        bit(o.demo),
+    );
+    let c = fresh(o.role, o.demo);
+    c.calc = o.calc;
+    for (let [k, n] of Object.entries(lens)) {
+      need(str(o[k], n));
+      c[k] = o[k];
+    }
+    need(c.title.trim() && c.listTitle.trim());
+    for (let k of ['a', 'b', 'cutIn', 'cutOut']) need(c[k] === '' || Number.isFinite(+c[k]));
+    need(Array.isArray(o.tasks) && o.tasks.length <= 250);
+    c.tasks = o.tasks.map((t) => {
+      need(
+        str(t.name, 120) &&
+          t.name.trim() &&
+          str(t.when, 5) &&
+          /^(?:([01]\d|2[0-3]):[0-5]\d)?$/.test(t.when) &&
+          bit(t.pend) &&
+          bit(t.done) &&
+          !(t.done && t.pend) &&
+          !(t.pend && t.when),
+      );
+      return { name: t.name, when: t.when, pend: t.pend, done: t.done };
+    });
+    need(Array.isArray(o.card) && o.card.length === 5 && o.card.every((r) => str(r, 700)));
+    c.card = [...o.card];
+    need(Array.isArray(o.checks) && o.checks.length === 3 && o.checks.every(bit));
+    c.checks = [...o.checks];
+    return c;
+  }
+  const initial = JSON.parse(G('initial').textContent),
+    id = initial && typeof initial.id === 'string' ? initial.id : 'classroom',
+    key = 'vantage-public-desk-v1|' + location.pathname + '|' + id;
+  let state = initial ? valid(initial.data) : fresh(0, true),
+    loaded = true,
+    prevent = false;
+  try {
+    let data = localStorage.getItem(key);
+    if (data) state = valid(JSON.parse(data));
+  } catch (e) {
+    loaded = false;
+    prevent = true;
+  }
+  function status(ok) {
+    txt(
+      'saveInfo',
+      ok ? '当前浏览器本机保存 · 换文件或设备前请导出数据' : '当前仅在本页使用 · 关闭前请导出数据',
+    );
+    G('saveInfo').classList.toggle('bad', !ok);
+  }
+  function save() {
+    let ok = false;
+    try {
+      if (!prevent) {
+        localStorage.setItem(key, JSON.stringify(valid(state)));
+        ok = true;
+      }
+    } catch {}
+    status(ok);
+    return ok;
+  }
+  let filter = 'all',
+    current = 0;
+  function top() {
+    txt(
+      'today',
+      new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }).format(
+        new Date(),
+      ) +
+        '　 /　' +
+        modes[state.role][0],
+    );
+    txt('title', state.title);
+    document.title = state.title + ' · 万极';
+    txt('focus', state.focus);
+    txt('mode', state.demo ? '课堂示例 · 改成我的 →' : '个人版本 · 修改设置');
+    txt('listTitle', state.listTitle);
+  }
+  function nav(i) {
+    current = i;
+    ['todayPage', 'studioPage', 'rulesPage', 'buildPage'].forEach((s, j) => {
+      G(s).hidden = j !== i;
+      let b = G('nav').children[j];
+      if (i === j) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    if (i !== 1) {
+      G('clip').pause();
+      endRead();
+    }
+    if (i === 3) brief();
+    window.scrollTo(0, 0);
+  }
+  ['今日工作', '口播与剪辑', '业务规则', '改工作台'].forEach((n, i) => {
+    let b = btn(n, () => nav(i), '', ['sun', 'play', 'sheet', 'spark'][i]);
+    b.id = 'nav' + i;
+    G('nav').append(b);
+  });
+  function editField(parent, label, idKey, value, n, kind = 'input') {
+    let w = make('div', undefined, 'field'),
+      l = make('label', label),
+      x = make(kind);
+    l.htmlFor = x.id = idKey;
+    x.maxLength = n;
+    x.value = value;
+    w.append(l, x);
+    parent.append(w);
+    return x;
+  }
+  function picker(parent, label, k, options, index) {
+    let w = make('div', undefined, 'field'),
+      l = make('label', label),
+      sel = make('select');
+    l.htmlFor = sel.id = k;
+    options.forEach((s, i) => sel.add(new Option(s, String(i))));
+    sel.value = String(index);
+    w.append(l, sel);
+    parent.append(w);
+    return sel;
+  }
+  function prefs() {
+    let w = make('div', undefined, 'profile-form'),
+      r = picker(
+        w,
+        '先选与你工作接近的一类',
+        'profRole',
+        modes.map((a) => a[0]),
+        state.role,
+      ),
+      title = editField(w, '工作台名称', 'profTitle', state.title, 36),
+      f = editField(w, '今天最重要的一件事', 'profFocus', state.focus, 120),
+      list = editField(w, '左边的任务区叫什么', 'profList', state.listTitle, 26),
+      aud = editField(w, '你的内容写给谁', 'profAud', state.audience, 80),
+      calc = picker(
+        w,
+        '右侧常用功能',
+        'profCalc',
+        Object.values(calcs).map((a) => a[0]),
+        Object.keys(calcs).indexOf(state.calc),
+      );
+    let warn = hint(
+        '可先试用一个职业示例，再改成自己的名字与功能。保存设置保留现有任务、口播和业务卡。',
+      ),
+      err = hint('');
+    err.classList.add('bad');
+    r.onchange = () => {
+      let a = modes[+r.value];
+      title.value = a[1];
+      f.value = a[2];
+      list.value = a[3];
+      aud.value = a[5];
+      calc.selectedIndex = Object.keys(calcs).indexOf(a[4]);
+    };
+    function commit(mode) {
+      if (!title.value.trim() || !list.value.trim()) {
+        err.textContent = '请填工作台名称与任务区名称。';
+        return;
+      }
+      let k = Object.keys(calcs)[+calc.value],
+        idx = +r.value;
+      let apply = () => {
+        if (mode !== 'keep') {
+          state = fresh(idx, mode === 'demo');
+          if (mode === 'blank') {
+            for (let s of ['identity', 'story', 'scene', 'scriptDraft', 'msgs']) state[s] = '';
+            state.card = cards.map(() => '');
+          }
+          clearVideo();
+        }
+        state.role = idx;
+        state.demo = mode === 'demo';
+        state.title = title.value.trim();
+        state.focus = f.value.trim();
+        state.audience = aud.value.trim();
+        state.listTitle = list.value.trim();
+        if (k !== state.calc) {
+          state.calc = k;
+          state.a = state.demo ? String(calcs[k][3]) : '';
+          state.b = state.demo ? String(calcs[k][4]) : '';
+          state.wish = calcs[k][6];
+        }
+        closeDialog();
+        save();
+        redraw();
+        toast('已更新工作台。');
+      };
+      if (mode === 'keep') apply();
+      else
+        confirmChange(
+          mode === 'demo' ? '换为职业示例' : '新建空白工作台',
+          '当前任务、口播、业务卡和剪辑记录会被替换。需要保留时，请先导出。',
+          apply,
+        );
+    }
+    show(
+      '按我的工作定制',
+      w,
+      warn,
+      err,
+      action(
+        btn('保存并保留内容', () => commit('keep'), 'primary'),
+        btn('试职业示例', () => commit('demo')),
+        btn('清空示例开始用', () => commit('blank')),
+      ),
+    );
+  }
+  function confirmChange(t, s, yes) {
+    show(
+      t,
+      make('p', s),
+      action(
+        btn('先导出数据', exportJSON),
+        btn('取消', closeDialog),
+        btn('确认替换', yes, 'primary'),
+      ),
+    );
+  }
+  click('prefsBtn', prefs);
+  click('mode', prefs);
+  click('switchCalc', prefs);
+  function tasks() {
+    let o = state.tasks,
+      n = o.length,
+      d = o.filter((t) => t.done).length,
+      p = o.filter((t) => t.pend).length;
+    txt('summary', '已完成 ' + d + ' / ' + n + '　·　等确认 ' + p);
+    G('progress').style.width = (n ? (100 * d) / n : 0) + '%';
+    let rows = o
+      .filter(
+        (t) =>
+          filter === 'all' ||
+          (filter === 'open' && !t.done && !t.pend) ||
+          (filter === 'done' && t.done) ||
+          (filter === 'pending' && t.pend),
+      )
+      .sort(
+        (a, b) =>
+          Number(a.done) - Number(b.done) ||
+          Number(a.pend) - Number(b.pend) ||
+          (a.when || '99').localeCompare(b.when || '99'),
+      );
+    G('list').replaceChildren();
+    G('filters')
+      .querySelectorAll('button')
+      .forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === filter)));
+    for (let t of rows) {
+      let row = make('div', undefined, 'task' + (t.done ? ' done' : ''));
+      let cb = btn(
+        '',
+        () => {
+          if (t.pend) {
+            edit(t);
+            return;
+          }
+          t.done = !t.done;
+          tasks();
+          save();
+        },
+        'cb',
+        t.done ? 'check' : null,
+      );
+      cb.setAttribute(
+        'aria-label',
+        (t.pend ? '补全信息 ' : t.done ? '取消勾选 ' : '完成 ') + t.name,
+      );
+      cb.setAttribute('aria-pressed', String(t.done));
+      let name = make('div', t.name, 'name');
+      if (t.pend) name.append(make('span', '先补信息，再转为要做', 'muted'));
+      let when = make(
+        'span',
+        t.pend ? '等确认' : t.when || '未定时',
+        t.pend ? 'pill amber' : 'time',
+      );
+      let cell = make('div', undefined, 'cell');
+      let e = btn('', () => edit(t), 'icon', 'pencil'),
+        del = btn('', () => remove(t), 'icon', 'trash');
+      e.setAttribute('aria-label', '编辑 ' + t.name);
+      del.setAttribute('aria-label', '删除 ' + t.name);
+      cell.append(e, del);
+      row.append(cb, name, when, cell);
+      G('list').append(row);
+    }
+    if (!rows.length)
+      G('list').append(
+        make('p', n ? '这一栏还没有任务。' : '从一件小事开始，在上方输入并添加。', 'empty'),
+      );
+  }
+  G('filters').onclick = (e) => {
+    if (e.target.dataset.f) {
+      filter = e.target.dataset.f;
+      tasks();
+    }
+  };
+  function add(name, when = '', pend = false) {
+    if (!name.trim()) {
+      toast('请输入任务内容。');
+      return false;
+    }
+    if (state.tasks.length >= 250) {
+      toast('最多 250 项。请先整理任务。');
+      return false;
+    }
+    state.tasks.push({
+      name: name.slice(0, 120).trim(),
+      when: pend ? '' : when,
+      pend,
+      done: false,
+    });
+    filter = 'all';
+    tasks();
+    save();
+    return true;
+  }
+  G('pend').onchange = () => {
+    G('when').disabled = G('pend').checked;
+  };
+  G('taskForm').onsubmit = (e) => {
+    e.preventDefault();
+    if (add(G('todo').value, G('when').value, G('pend').checked)) {
+      G('taskForm').reset();
+      G('when').disabled = false;
+      G('todo').focus();
+    }
+  };
+  function edit(t) {
+    let form = make('div', undefined, 'form');
+    let name = editField(form, '任务内容', 'editName', t.name, 120);
+    let timer = editField(form, '约定时间（可空）', 'editTime', '', 20);
+    timer.type = 'time';
+    timer.value = t.when;
+    let s = picker(
+        form,
+        '状态',
+        'editState',
+        ['要做', '等确认', '已完成'],
+        t.pend ? 1 : t.done ? 2 : 0,
+      ),
+      err = hint('');
+    s.onchange = () => (timer.disabled = s.value === '1');
+    s.onchange();
+    show(
+      '修改任务',
+      form,
+      hint('等确认时不设截止时间。信息补齐后，切到“要做”，再填时间。'),
+      err,
+      action(
+        btn(
+          '保存任务',
+          () => {
+            if (!name.value.trim()) {
+              err.textContent = '请填写任务。';
+              return;
+            }
+            Object.assign(t, {
+              name: name.value.trim(),
+              when: s.value === '1' ? '' : timer.value,
+              pend: s.value === '1',
+              done: s.value === '2',
+            });
+            closeDialog();
+            filter = 'all';
+            tasks();
+            save();
+          },
+          'primary',
+        ),
+        btn('取消', closeDialog),
+      ),
+    );
+  }
+  function remove(t) {
+    show(
+      '从清单移除？',
+      make('p', t.name),
+      action(
+        btn('取消', closeDialog),
+        btn(
+          '确认移除',
+          () => {
+            state.tasks = state.tasks.filter((a) => a !== t);
+            closeDialog();
+            tasks();
+            save();
+          },
+          'primary',
+        ),
+      ),
+    );
+  }
+  let resultText = '';
+  function calc() {
+    let a = calcs[state.calc];
+    txt('toolTitle', a[0]);
+    txt('calcDesc', a[5]);
+    G('calcForm').replaceChildren();
+    for (let [i, k] of ['a', 'b'].entries()) {
+      let x = editField(G('calcForm'), a[i + 1], 'value' + k, '', 20);
+      x.type = 'number';
+      x.value = state[k];
+      x.step = state.calc === 'stock' || (state.calc === 'time' && k === 'b') ? '1' : 'any';
+      x.min = '0';
+      x.max = 1000000;
+      x.placeholder = String(a[i + 3]);
+      x.oninput = () => {
+        state[k] = x.value;
+        save();
+        calcResult();
+      };
+    }
+    calcResult();
+  }
+  function calcResult() {
+    let k = state.calc,
+      def = calcs[k],
+      x = +state.a,
+      y = +state.b,
+      v = '',
+      h = '',
+      good = true;
+    if (state.a === '' || state.b === '') {
+      v = '还缺信息';
+      h = '请补充' + (state.a === '' ? def[1] : def[2]) + '。';
+      good = false;
+    } else if (
+      !Number.isFinite(x + y) ||
+      Math.min(x, y) < 0 ||
+      Math.max(x, y) > 1000000 ||
+      ((k === 'goal' || k === 'quote') && x <= 0) ||
+      ((k === 'stock' || k === 'time') && !Number.isInteger(y)) ||
+      (k === 'stock' && !Number.isInteger(x))
+    ) {
+      v = '请检查数字';
+      h = '输入 0 至 100 万内的数字。目标数量和成片时长须大于 0，库存与次数为整数。';
+      good = false;
+    } else if (k === 'quote') {
+      v = '¥ ' + (x * y).toFixed(2);
+      h = x + ' 分钟 × ' + y + ' 元 / 分钟';
+    } else if (k === 'stock') {
+      v = Math.max(0, x - y) + ' 件';
+      h = '目标 ' + x + ' 件，现有 ' + y + ' 件。';
+    } else if (k === 'time') {
+      v = +(x * y).toFixed(2) + ' 分钟';
+      h = '约 ' + ((x * y) / 60).toFixed(2) + ' 小时 / 周';
+    } else {
+      v = Number(((100 * y) / x).toFixed(1)) + '%';
+      h = '完成 ' + y + '，目标 ' + x + '。';
+    }
+    txt('calcValue', v);
+    txt('calcHint', h);
+    G('addResult').disabled = !good;
+    resultText = '复核' + def[0] + ' · ' + v;
+  }
+  click('addResult', () => {
+    if (add(resultText)) toast('试算结果已加入清单。');
+  });
+  const cutChecks = [
+    '第一句话完整，没有吞字',
+    '听得懂一个具体动作，结尾完整',
+    '已另存小样，原片可以打开',
+  ];
+  let vid = G('clip'),
+    clipUrl = '',
+    timeoutPlay = null,
+    cutStop = null,
+    readStart = 0,
+    readInt = 0;
+  function endRead() {
+    clearInterval(readInt);
+    if (readStart) {
+      txt('readStart', '本次 ' + Math.floor((Date.now() - readStart) / 1000) + ' 秒 · 重读');
+      readStart = 0;
+    }
+  }
+  click('readStart', () => {
+    if (readStart) {
+      endRead();
+      return;
+    }
+    readStart = Date.now();
+    let f = () => txt('readStart', '停止 · ' + Math.floor((Date.now() - readStart) / 1000) + ' 秒');
+    f();
+    readInt = setInterval(f, 300);
+  });
+  function cut() {
+    let x = +state.cutIn,
+      y = +state.cutOut,
+      d = +(y - x).toFixed(2),
+      has = Number.isFinite(vid.duration) && vid.duration > 0,
+      ok =
+        state.cutIn !== '' &&
+        state.cutOut !== '' &&
+        x >= 0 &&
+        d > 0 &&
+        (!has || y <= vid.duration + 0.001);
+    txt('cutSum', ok ? '选段 ' + d + ' 秒' : '请检查起止秒数');
+    txt(
+      'cutAdvice',
+      !ok
+        ? '起点须小于终点。有视频时，终点不能越过片尾。'
+        : d >= 20 && d <= 45
+          ? '长度适合本次练习。再听一次首尾。'
+          : '本次建议 20 至 45 秒，优先保住完整意思。',
+    );
+    G('preview').disabled = !ok || !has;
+    return ok && has;
+  }
+  function stopClip() {
+    cutStop = null;
+    cancelAnimationFrame(timeoutPlay);
+    vid.pause();
+  }
+  function clearVideo() {
+    stopClip();
+    if (clipUrl) {
+      vid.removeAttribute('src');
+      vid.load();
+      URL.revokeObjectURL(clipUrl);
+      clipUrl = '';
+    }
+    vid.hidden = true;
+    txt('clipNote', '可直接填秒数');
+    cut();
+  }
+  click('pickClip', () => G('clipFile').click());
+  G('clipFile').onchange = () => {
+    let f = G('clipFile').files[0];
+    G('clipFile').value = '';
+    if (!f) return;
+    clearVideo();
+    clipUrl = URL.createObjectURL(f);
+    vid.src = clipUrl;
+    vid.hidden = false;
+    txt('clipNote', '正在载入…');
+  };
+  vid.onloadedmetadata = () => {
+    if (!clipUrl) return;
+    txt('clipNote', '总时长 ' + vid.duration.toFixed(2) + ' 秒');
+    cut();
+  };
+  vid.onerror = () => {
+    if (!clipUrl) return;
+    clearVideo();
+    txt('clipNote', '格式不支持，请用系统播放器');
+  };
+  function monitor() {
+    if (cutStop == null || vid.paused) return;
+    if (vid.currentTime >= cutStop - 0.025) {
+      let end = cutStop;
+      stopClip();
+      vid.currentTime = Math.max(0, end - 0.025);
+    } else timeoutPlay = requestAnimationFrame(monitor);
+  }
+  vid.onpause = () => {
+    cancelAnimationFrame(timeoutPlay);
+    cutStop = null;
+  };
+  click('preview', async () => {
+    if (!cut()) return;
+    try {
+      cancelAnimationFrame(timeoutPlay);
+      vid.currentTime = +state.cutIn;
+      await vid.play();
+      cutStop = +state.cutOut;
+      monitor();
+    } catch {
+      toast('可用系统播放器对照时间。');
+    }
+  });
+  function count() {
+    txt(
+      'scriptCount',
+      Array.from(state.scriptDraft.replace(/\s/g, '')).length + ' 字（含标点） · 实读为准',
+    );
+  }
+  function studio() {
+    document.querySelectorAll('[data-link]').forEach((el) => {
+      let k = el.dataset.link;
+      el.value = state[k];
+      el.oninput = () => {
+        state[k] = el.value;
+        save();
+        if (k.startsWith('cut')) {
+          stopClip();
+          cut();
+        } else count();
+      };
+    });
+    G('checklist').replaceChildren();
+    cutChecks.forEach((s, i) => {
+      let l = make('label', undefined, 'flat'),
+        x = make('input');
+      x.type = 'checkbox';
+      x.checked = state.checks[i];
+      x.onchange = () => {
+        state.checks[i] = x.checked;
+        save();
+      };
+      l.append(x, s);
+      G('checklist').append(l);
+    });
+    cut();
+    count();
+  }
+  click('scriptPrompt', () =>
+    reveal(
+      '写一段能读出来的话',
+      '我是' +
+        (state.identity || '〔补充你的介绍〕') +
+        ' 我的听众是' +
+        (state.audience || '〔补充听众〕') +
+        '。听众问“' +
+        (state.scene || '〔补问题〕') +
+        '”。我的素材是“' +
+        (state.story || '〔补一个真实动作〕') +
+        '”。只用给定材料，按问题、具体动作、检查方法写 1 段约 30 秒口播，另列 3 个不露脸镜头和建议顺序。缺事实就问我，别编业绩或客户经历。只回文字，不动文件。',
+    ),
+  );
+  function showRules() {
+    let w = G('ruleFields');
+    w.replaceChildren();
+    cards.forEach((l, i) => {
+      let a = editField(w, l, 'rule' + i, state.card[i], 700, 'textarea');
+      a.rows = 2;
+      a.style.minHeight = '58px';
+      a.oninput = () => {
+        state.card[i] = a.value;
+        save();
+      };
+    });
+    verdict();
+  }
+  const cardText = () =>
+    cards.map((h, i) => h + '　' + (state.card[i].trim() || '〔未填写〕')).join('\n');
+  click('cardCopy', () => copy(cardText()));
+  click('cardTodo', () => {
+    if (add('人工复核工作卡 · ' + (state.card[0] || '检查规则、试两个案例'))) {
+      nav(0);
+      toast('已加入今日清单。');
+    }
+  });
+  click('cardPrompt', () =>
+    reveal(
+      '把工作卡交给第二个人试',
+      '用下面的虚构工作卡，请先指出缺少的边界，再分别给正常、缺资料、规则冲突三个案例。每题给出处理动作、依据和确认人。无依据不猜，不发给任何人，不修改文件。\n' +
+        cardText(),
+    ),
+  );
+  function verdict() {
+    let area = G('region').value,
+      goods = G('goods').value,
+      pay = G('pay').value,
+      conf = G('conflict').checked,
+      msg = (a, b) => {
+        txt('verdict', a);
+        txt('basis', b);
+      };
+    if (conf) return msg('转人工 · 先停用', '规则冲突，主管确认有效版本后再交运费专员。');
+    if (!area || !goods || pay === '' || !G('pay').validity.valid)
+      return msg('先补问', '请补齐有效的地区、商品和单笔金额，不用收集详细地址。');
+    if (area === 'in' && goods === 'normal' && Number(pay) >= 99)
+      return msg('只起草', '符合模拟规则 R2。交当班客服确认并发送，页面不会代发。');
+    msg('转人工 · 核价', '当前信息不满足 R2。请运费专员核价，不推断一定收费。');
+  }
+  ['region', 'goods', 'pay', 'conflict'].forEach((id) => (G(id).oninput = verdict));
+  function taskPlan() {
+    let k = G('stage').value,
+      base = facts.safe + '\n',
+      t = state.title,
+      s = state.listTitle,
+      custom = state.wish || '〔请先写自己的功能、输入和正确答案〕';
+    return {
+      start: [
+        facts.start.replace('我的剪辑台', t) +
+          ' 任务区叫“' +
+          s +
+          '”。材料如下。\n' +
+          (state.msgs || facts.msg),
+        [
+          '双击打开，确认名字和任务区。',
+          '对照原始材料，查改期、取消与未知项。',
+          '加一条，勾选再撤销，试一次全空格。',
+        ],
+      ],
+      fix: [
+        base + facts.spec + ' 请增加编辑功能。把记录存在本机浏览器，不要把任何内容放到外部服务。',
+        [
+          '新增练习任务 A，编辑后勾选。',
+          '刷新再关闭重开，检查 A 状态不丢。',
+          '补齐等确认任务，确认原任务不被覆盖。',
+        ],
+      ],
+      custom: [
+        base +
+          '\n每次只增加一个功能。' +
+          custom +
+          ' 先复述输入、输出和失败时的处理，如果缺条件先问我。',
+        [
+          '用一个算得出答案的例子验证。',
+          '再试一个空值或边界条件。',
+          '检查旧任务仍然能新增和勾选。',
+        ],
+      ],
+      content: [
+        base +
+          '新增“口播与剪辑”。写给' +
+          (state.audience || '我的听众') +
+          '。可保存题目、口播稿、剪辑起止秒数。显示选段时长。结尾小于等于开头或空白要提示。只记秒数，不接收原片。',
+        [
+          '从 2 秒到 32 秒显示 30 秒。',
+          '把起点改成 33 秒，有清楚提示。',
+          '改好一段稿，刷新后再看。',
+        ],
+      ],
+      policy: [
+        base +
+          '加一张可编辑的业务处理卡。字段是触发、依据、可做、停下、人工确认。缺漏保持空白，仅存草稿，没有自动发送。初始虚构材料如下。\n' +
+          cardText(),
+        [
+          '补全五项，能说出谁作决定。',
+          '缺少依据时，有没有替人承诺？',
+          '换问题再试，旧清单和稿子还在。',
+        ],
+      ],
+      bug: [
+        base +
+          '\n仅修下面这一处。复现、说明原因、修正、复测。如不能复现先问。\n' +
+          (state.bug || '我点了〔动作〕，应当〔结果〕，实际〔现象〕。'),
+        [
+          '用完全相同的步骤重试。',
+          '再换一个输入，看同类错误是否存在。',
+          '检查旧任务和数据，无效就恢复旧版。',
+        ],
+      ],
+      daily: [
+        '以下是虚构消息。只用文字列出现在仍有效的工作，按最新决定更新，取消的去掉，信息不全列为等确认，不能补造时间。请给出判断依据，不动文件，不发送。\n' +
+          (state.msgs || '〔写一组已去隐私的消息〕'),
+        [
+          '每条有效任务只出现一次。',
+          '变化采用最新决定，取消的去掉。',
+          '未知项标出具体要补问的信息。',
+        ],
+      ],
+    }[k];
+  }
+  let planKeys = { custom: 'wish', bug: 'bug', start: 'msgs', daily: 'msgs' };
+  function generate() {
+    let [o, items] = taskPlan();
+    G('output').value = o;
+    G('verify').replaceChildren();
+    items.forEach((x, i) => {
+      let s = make('div', undefined, 'step');
+      s.append(make('span', i + 1, 'num'), make('span', x));
+      G('verify').append(s);
+    });
+  }
+  function brief() {
+    let v = G('stage').value,
+      k = planKeys[v];
+    G('changeField').hidden = !k;
+    if (k) {
+      txt(
+        'changeLabel',
+        k === 'wish'
+          ? '想增加的功能，带一个有答案的例子'
+          : k === 'bug'
+            ? '我点了什么，应当怎样，实际怎样'
+            : '写一组练习消息',
+      );
+      G('change').value = state[k];
+      G('change').oninput = () => {
+        state[k] = G('change').value;
+        save();
+        generate();
+      };
+    }
+    generate();
+  }
+  G('stage').onchange = brief;
+  click('regen', generate);
+  click('copyPrompt', () => copy(G('output').value));
+  click('verifyCopy', () => copy(taskPlan()[1].join('\n')));
+  click('quickBrief', () => {
+    G('stage').value = 'daily';
+    nav(3);
+  });
+  click('quickBuild', () => {
+    G('stage').value = 'custom';
+    nav(3);
+  });
+  function stamp() {
+    let d = new Date(),
+      n = (x) => String(x).padStart(2, '0');
+    return d.getFullYear() + n(d.getMonth() + 1) + n(d.getDate());
+  }
+  function dl(content, name, kind) {
+    let u = URL.createObjectURL(new Blob([content], { type: kind })),
+      a = make('a');
+    a.download = name;
+    a.href = u;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 30000);
+  }
+  function exportJSON() {
+    dl(
+      JSON.stringify(valid(state), null, 2),
+      '数据-我的工作台-' + stamp() + '.json',
+      'application/json',
+    );
+    closeDialog();
+    toast('请在浏览器下载记录中查看数据文件。');
+  }
+  function exportHTML() {
+    let marker = '<script id="initial" type="application/json">',
+      i = cleanDoc.indexOf(marker) + marker.length,
+      j = cleanDoc.indexOf('</scr' + 'ipt>', i);
+    if (i < marker.length || j < 0) {
+      closeDialog();
+      toast('无法生成副本，请改用导出数据。');
+      return;
+    }
+    let s = JSON.stringify({
+      id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
+      data: valid(state),
+    })
+      .replace(/</g, '\\u003c')
+      .replace(/>/g, '\\u003e')
+      .replace(/&/g, '\\u0026');
+    dl(
+      cleanDoc.slice(0, i) + s + cleanDoc.slice(j),
+      '工作台-个人离线版-' + stamp() + '.html',
+      'text/html;charset=utf-8',
+    );
+    closeDialog();
+    toast('请打开下载的 HTML，确认内容和功能。');
+  }
+  function manage() {
+    show(
+      '本机数据与离线副本',
+      make(
+        'p',
+        '任务、设置、试算输入、口播稿、首尾秒数和工作卡会写入当前浏览器。视频、试读计时和运费模拟输入不会存入文件。',
+      ),
+      hint(
+        '浏览器可能限制本机保存。移动文件、换设备、清缓存或用隐私窗口都可能使记录不可见。关闭前请另存。',
+      ),
+      make(
+        'div',
+        '导出数据后，可在这个样件的另一个副本里导入。离线副本包含此刻的内容，也可直接双击打开。两种文件都是明文，别填隐私，别把个人副本当空模板外发。',
+        'rulebox',
+      ),
+      action(
+        btn('导出数据', exportJSON, 'primary'),
+        btn('导入数据', () => G('importFile').click()),
+        btn('下载离线副本', exportHTML, 'gold'),
+      ),
+    );
+  }
+  click('storeBtn', manage);
+  click('manageBuild', manage);
+  G('importFile').onchange = async () => {
+    let f = G('importFile').files[0];
+    G('importFile').value = '';
+    if (!f) return;
+    try {
+      if (f.size > 1000000) throw Error();
+      let x = valid(JSON.parse(await f.text()));
+      confirmChange(
+        '导入这份工作台记录？',
+        '将换为“' + x.title + '”，含 ' + x.tasks.length + ' 条任务，会替换当前内容。',
+        () => {
+          state = x;
+          closeDialog();
+          clearVideo();
+          filter = 'all';
+          save();
+          redraw();
+          nav(0);
+          toast('已导入。');
+        },
+      );
+    } catch {
+      show(
+        '文件无法导入',
+        make('p', '请使用本工作台导出的 1 MB 以内有效 JSON。原内容未改动。'),
+        action(btn('返回', manage)),
+      );
+    }
+  };
+  click('howBtn', () =>
+    show(
+      '先用三分钟试一遍',
+      make(
+        'p',
+        '① 点“按我的工作定制”，试一个职业示例，或清空示例从自己的任务开始。② 加一件事、勾选、刷新。③ 到“改工作台”写一个新要求，审阅后再交给 Agent。',
+      ),
+      make(
+        'div',
+        '个人工作台 · 万极 · 公开练习版\n这是离线网页。排序、试算和运费题都按预先写好的规则运行，没有连接任何模型。没有云端自动同步、自动发送、后台提醒或自动剪辑。',
+        'rulebox',
+      ),
+      hint(
+        '课堂样件与自己从零生成的文件是两份独立作品。自建页不一定有相同的菜单或数据格式。修改前单独保存副本，练习只用虚构信息。',
+      ),
+      action(btn('从职业设置开始', prefs, 'primary')),
+    ),
+  );
+  function redraw() {
+    top();
+    tasks();
+    calc();
+    studio();
+    showRules();
+    brief();
+  }
+  redraw();
+  nav(0);
+  if (loaded) save();
+  else status(false);
+})();
+</script>
+</body></html>
